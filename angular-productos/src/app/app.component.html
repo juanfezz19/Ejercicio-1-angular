@@ -1,0 +1,29 @@
+<div class="container">
+  <header class="header">
+    <h1>{{ title | uppercase }}</h1>
+    <p class="fecha">Fecha: {{ currentDate }}</p>
+    <p>Total productos: {{ totalProductos }}</p>
+    <p>Categorías: {{ totalCategorias }}</p>
+  </header>
+
+  <div class="agregar-producto">
+    <h3>Agregar Nuevo Producto</h3>
+    <div class="input-group">
+      <input 
+        type="text" 
+        [(ngModel)]="nuevoProducto" 
+        placeholder="Escribe un producto..."
+        (keyup.enter)="agregarProducto()">
+      <button (click)="agregarProducto()" class="btn-agregar">
+        Agregar
+      </button>
+    </div>
+  </div>
+
+  <div class="lista-container">
+    <h2>Lista de Productos ({{ productos.length }})</h2>
+    <ul>
+      <li *ngFor="let producto of productos">{{ producto }}</li>
+    </ul>
+  </div>
+</div>
